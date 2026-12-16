@@ -1,0 +1,22 @@
+name: polydb-psi
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.3
+  - platformdirs=4.9.6
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.8.0+cu128 ; (sys_platform == 'win32' or sys_platform == 'linux') and (platform_machine == 'AMD64' or platform_machine == 'x86_64')
+      - torch==2.8.0 ; (sys_platform != 'win32' and sys_platform != 'linux') or (platform_machine != 'AMD64' and platform_machine != 'x86_64')
+      - tabpfn==8.0.8
+      - numpy==2.2.6
+      - pandas==2.2.3
+      - scipy==1.18.1
+      - scikit-learn==1.5.2
+      - rdkit==2026.9.1
+      - pyarrow==26.0.1
+      - threadpoolctl==3.8.0
+variables:
+  PYTHONNOUSERSITE: "1"
+  TABPFN_DISABLE_TELEMETRY: "1"
